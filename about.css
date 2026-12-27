@@ -1,0 +1,125 @@
+.profile-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(32px, 5vw, 78px) 0 0;
+  border-bottom: 1px solid var(--line);
+}
+.profile-intro { padding-bottom: 32px; }
+.profile-intro h1 {
+  margin: 0 0 26px;
+  font-size: clamp(52px, 7.2vw, 118px);
+  font-weight: 700;
+  line-height: .94;
+  letter-spacing: -.075em;
+}
+.profile-intro h1 span, .profile-contact h2 span { color: var(--brand-heading); }
+.profile-lead {
+  max-width: 40ch;
+  margin: 0 0 25px;
+  color: var(--muted);
+  font-size: clamp(17px, 1.5vw, 22px);
+}
+.profile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.profile-actions .primary-action, .profile-actions .about-resume {
+  min-height: 44px;
+  padding: 10px 15px;
+  font-size: 14px;
+}
+.profile-stage {
+  display: grid;
+  place-items: end center;
+  align-self: end;
+  isolation: isolate;
+  position: relative;
+  padding-top: 14px;
+  margin: 0;
+  overflow: clip;
+}
+.profile-stage::before, .profile-stage::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+.profile-stage::before {
+  width: 82%;
+  top: 7%;
+  right: 3%;
+  background: var(--model-surface);
+}
+.profile-stage::after {
+  width: 74%;
+  top: 2%;
+  right: 0;
+  border: 1px solid var(--brand);
+}
+.profile-page .profile-cutout {
+  display: block;
+  width: min(100%, 580px);
+  height: auto;
+  object-fit: contain;
+}
+.profile-background, .profile-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(24px, 6vw, 92px);
+  align-items: start;
+  padding: clamp(35px, 5vw, 75px) 0;
+}
+.profile-background h2, .profile-contact h2 {
+  margin: 0;
+  font-size: clamp(38px, 4.4vw, 69px);
+  font-weight: 570;
+  line-height: 1;
+  letter-spacing: -.065em;
+}
+.profile-background > p {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.6;
+}
+.profile-history, .profile-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 6vw, 92px);
+  padding: clamp(28px, 4vw, 50px) 0;
+  border-top: 1px solid var(--line);
+}
+.profile-history h2, .profile-skills h2 {
+  margin: 0 0 18px;
+  font-size: clamp(27px, 3vw, 47px);
+  line-height: 1;
+  font-weight: 570;
+  letter-spacing: -.05em;
+}
+.profile-record + .profile-record { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.profile-record h3 { margin: 0 0 4px; font-size: clamp(17px, 1.55vw, 23px); line-height: 1.2; }
+.profile-record p, .profile-skills p, .profile-contact p { max-width: 58ch; margin: 0; color: var(--muted); }
+.profile-record p.profile-meta { margin-bottom: 10px; font-size: 14px; }
+.profile-record .text-link { margin-top: 14px; }
+.profile-contact { border-top: 1px solid var(--line); align-items: end; }
+.profile-contact p { margin-bottom: 15px; }
+
+@media (max-width: 700px) {
+  .profile-hero, .profile-background, .profile-history, .profile-skills, .profile-contact { grid-template-columns: minmax(0, 1fr); }
+  .profile-hero { gap: 18px; }
+  .profile-intro { padding: 0; }
+  .profile-intro h1 { margin-bottom: 18px; font-size: clamp(43px, 10.8vw, 74px); }
+  .profile-stage { width: min(100%, 440px); margin-inline: auto; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .profile-intro { animation: profile-copy-in .48s cubic-bezier(.2,.68,.32,1) both; }
+  .profile-stage::before, .profile-stage::after { animation: profile-backdrop-in .65s cubic-bezier(.2,.68,.32,1) both; }
+  @supports not selector(:active-view-transition) {
+    .profile-cutout { animation: profile-image-in .6s cubic-bezier(.2,.68,.32,1) both; }
+  }
+  @keyframes profile-copy-in { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes profile-backdrop-in { from { opacity: 0; transform: scale(.88); } }
+  @keyframes profile-image-in { from { opacity: 0; transform: translateY(22px); clip-path: inset(12% 0 0); } to { clip-path: inset(0); } }
+}

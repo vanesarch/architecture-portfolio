@@ -486,6 +486,7 @@ h1 span { color: var(--brand); }
 .about { grid-template-columns: minmax(200px, .85fr) minmax(240px, 1.2fr) auto; align-items: start; gap: clamp(24px, 4vw, 60px); }
 .about > div + div { border-left: 1px solid var(--line); padding-left: clamp(24px, 4vw, 60px); }
 .about-portrait { display: block; margin: 0 0 18px; padding: 3px; border: 1px solid var(--brand); border-radius: 50%; background: var(--white); object-fit: cover; object-position: 52% 32%; }
+.about-profile-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 .about h2 { font-size: clamp(33px, 3.3vw, 58px); font-weight: 700; color: var(--ink); max-width: none; }
 .about > div:nth-child(2) > p:first-child { color: var(--muted); max-width: 54ch; }
 .about > .about-contact { display: grid; gap: 9px; justify-items: stretch; padding: 0; color: var(--graphite); border: 0; min-width: 190px; }
@@ -501,6 +502,15 @@ h1 span { color: var(--brand); }
   background: var(--graphite);
   border-color: var(--graphite);
   color: var(--paper);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .profile-entry img, .profile-cutout { view-transition-name: profile-portrait; }
+  .profile-page .profile-entry img { view-transition-name: none; }
+  ::view-transition-group(profile-portrait) {
+    animation-duration: .56s;
+    animation-timing-function: cubic-bezier(.2,.68,.32,1);
+  }
 }
 .profile-link:hover { color: var(--brand-readable); }
 .site-footer > span:first-child {

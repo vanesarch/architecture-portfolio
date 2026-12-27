@@ -3,7 +3,7 @@
 A responsive static portfolio of projects and representations hosted on GitHub Pages.
 
 - Home: selected work and professional profile.
-- Drawings: model-derived floor plan, site plan and elevation studies from the supplied El Portal IFC export.
+- Drawings: masterplan, housing and public-space sheets for Parque Terraza Andino, architectural drawings for Casa Von Kiesling, Casa Patio and Casa Águila Mora, and renovation and joinery details for Casa Cocina. Each sheet identifies its software and drawing year. Select a preview to inspect the full-size drawing.
 - 3D Models: interactive exterior models of El Portal Multifamily, Casa Águila Mora and Casa Patio, compressed as glTF with Draco. El Portal includes embedded colour and normal textures, paved paths and planted outdoor seating areas. A project selector switches the model and preview. Hold and drag to orbit, or use the 90° controls. The camera stays centered, with panning, zoom and tap-to-recenter disabled.
 - Visualisation: ten Blender-rendered 360° panoramas, project imagery including the garden, two bedrooms and bathroom, and the architectural film.
 

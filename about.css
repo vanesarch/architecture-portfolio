@@ -35,7 +35,6 @@
   position: relative;
   padding-top: 14px;
   margin: 0;
-  overflow: clip;
 }
 .profile-stage::before, .profile-stage::after {
   content: "";
@@ -116,8 +115,18 @@
 @media (prefers-reduced-motion: no-preference) {
   .profile-intro { animation: profile-copy-in .48s cubic-bezier(.2,.68,.32,1) both; }
   .profile-stage::before, .profile-stage::after { animation: profile-backdrop-in .65s cubic-bezier(.2,.68,.32,1) both; }
-  @supports not selector(:active-view-transition) {
-    .profile-cutout { animation: profile-image-in .6s cubic-bezier(.2,.68,.32,1) both; }
+  html:not(.profile-from-avatar, .profile-shared-transition) .profile-cutout {
+    animation: profile-image-in .6s cubic-bezier(.2,.68,.32,1) both;
+  }
+  html.profile-portrait-pending .profile-cutout { opacity: 0; }
+  html.profile-shared-transition::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+  html.profile-shared-transition::view-transition-new(root) {
+    animation: profile-page-open .68s cubic-bezier(.2,.68,.32,1) both;
+    mix-blend-mode: normal;
+  }
+  @keyframes profile-page-open {
+    from { clip-path: circle(0 at var(--profile-origin-x, 88%) var(--profile-origin-y, 42px)); }
+    to { clip-path: circle(150vmax at var(--profile-origin-x, 88%) var(--profile-origin-y, 42px)); }
   }
   @keyframes profile-copy-in { from { opacity: 0; transform: translateY(18px); } }
   @keyframes profile-backdrop-in { from { opacity: 0; transform: scale(.88); } }

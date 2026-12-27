@@ -485,14 +485,14 @@ h1 span { color: var(--brand); }
 .secondary-project figure img { object-fit: cover; object-position: center 57%; background: #15171b; }
 .about { grid-template-columns: minmax(200px, .85fr) minmax(240px, 1.2fr) auto; align-items: start; gap: clamp(24px, 4vw, 60px); }
 .about > div + div { border-left: 1px solid var(--line); padding-left: clamp(24px, 4vw, 60px); }
+.about-portrait { display: block; margin: 0 0 18px; padding: 3px; border: 1px solid var(--brand); border-radius: 50%; background: var(--white); object-fit: cover; object-position: 52% 32%; }
 .about h2 { font-size: clamp(33px, 3.3vw, 58px); font-weight: 700; color: var(--ink); max-width: none; }
 .about > div:nth-child(2) > p:first-child { color: var(--muted); max-width: 54ch; }
 .about > .about-contact { display: grid; gap: 9px; justify-items: stretch; padding: 0; color: var(--graphite); border: 0; min-width: 190px; }
 .about-contact h3 { margin: 0; font-size: 23px; font-weight: 570; letter-spacing: -.04em; }
-.about-contact .text-link { white-space: nowrap; justify-content: space-between; color: var(--graphite); border: 1px solid var(--brand); background: var(--white); padding: 9px 13px; border-radius: 4px; }
-.about-contact .text-link > span { color: var(--brand-readable); }
-.about-contact .text-link:hover { color: var(--brand-readable); border-color: var(--brand-readable); }
-.about-contact .text-link:focus-visible, .profile-link:focus-visible { outline-color: var(--graphite); }
+.about-contact .text-link, .about-resume { white-space: nowrap; justify-content: space-between; color: var(--graphite); border: 1px solid var(--brand); background: var(--white); padding: 9px 13px; border-radius: 4px; }
+.about-contact .text-link:hover, .about-resume:hover { color: var(--brand-readable); border-color: var(--brand-readable); }
+.about-contact .text-link:focus-visible, .about-resume:focus-visible, .profile-link:focus-visible { outline-color: var(--graphite); }
 .profile-rail { background: transparent; padding: 0; gap: 8px; }
 .profile-link { color: var(--graphite); border-radius: 50%; padding: 2px; background: var(--white); border: 1px solid var(--brand); }
 .profile-link img { border: 0; width: 38px; height: 38px; }
